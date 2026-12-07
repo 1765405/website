@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>My Search</title>
+<style>
+body {
+background: #111827;
+color: white;
+font-family: Arial, sans-serif;
+text-align: center;
+padding-top: 150px;
+}
+
+h1 {
+font-size: 42px;
+}
+
+input {
+width: 65%;
+max-width: 550px;
+padding: 16px;
+border-radius: 25px;
+border: none;
+font-size: 17px;
+outline: none;
+}
+
+button {
+padding: 15px 22px;
+border: none;
+border-radius: 20px;
+cursor: pointer;
+margin-left: 5px;
+}
+</style>
+</head>
+<body>
+
+<h1>My Search</h1>
+
+<form id="searchForm">
+<input id="search" type="text"
+placeholder="Search or enter a website..."
+required>
+<button type="submit">Go</button>
+</form>
+
+<script>
+document.getElementById("searchForm")
+.addEventListener("submit", function(event) {
+event.preventDefault();
+
+let value = document.getElementById("search").value.trim();
+
+if (!value) return;
+
+if (/^https?:\/\//i.test(value)) {
+window.open(value, "_blank");
+} else if (/^[a-zA-Z0-9-]+\.[a-zA-Z]{2,}([/:?#].*)?$/.test(value)) {
+window.open("https://" + value, "_blank");
+} else {
+window.open(
+"https://www.google.com/search?q=" +
+encodeURIComponent(value), "_blank"
+);
+}
+});
+</script>
+
+</body>
+</html>
